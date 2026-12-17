@@ -17,16 +17,16 @@ export default function ThankYou() {
         <title>Thank You | Carnation Home Health Care</title>
         <meta
           name="description"
-          content="Thank you for reaching out. A care coordinator will call you within 2 hours."
+          content="Thank you for reaching out. A Carnation care coordinator will follow up with you."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="robots" content="noindex" />
+        <meta name="robots" content="noindex, nofollow" />
       </Head>
 
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <div className={styles.logo}>Carnation Home Health</div>
-          <a href="tel:3107740247" className={styles.headerPhone}
+          <a href="tel:+13107740247" className={styles.headerPhone}
             onClick={() => gtag.event('phone_click', { location: 'thankyou_header' })}>
             <Phone size={15} aria-hidden="true" />
             (310) 774-0247
@@ -57,8 +57,8 @@ export default function ThankYou() {
               You&rsquo;re in good hands.
             </h1>
             <p className={styles.subhead}>
-              We&rsquo;ve received your request. A Carnation care coordinator will call
-              you within <strong>2&nbsp;hours</strong> to talk through your needs &mdash;
+              We&rsquo;ve received your request. A Carnation care coordinator will
+              follow up with you to talk through your needs &mdash;
               no pressure, no obligation.
             </p>
           </div>
@@ -76,8 +76,8 @@ export default function ThankYou() {
                 <div>
                   <h3 className={styles.stepTitle}>We call you</h3>
                   <p className={styles.stepBody}>
-                    A care coordinator will reach out within 2 hours to learn about
-                    your loved one&rsquo;s situation and answer your questions.
+                    A care coordinator will reach out to learn about
+                    your situation and answer your questions.
                   </p>
                 </div>
               </li>
@@ -86,10 +86,10 @@ export default function ThankYou() {
                   <ClipboardCheck size={20} color="#E8826B" strokeWidth={1.75} />
                 </div>
                 <div>
-                  <h3 className={styles.stepTitle}>Free in-home assessment</h3>
+                  <h3 className={styles.stepTitle}>We talk through your care needs</h3>
                   <p className={styles.stepBody}>
-                    We&rsquo;ll schedule a no-cost visit at a time that works for your
-                    family to fully understand care needs and goals.
+                    We&rsquo;ll discuss your care needs and goals and confirm whether
+                    you are in our service area.
                   </p>
                 </div>
               </li>
@@ -101,7 +101,7 @@ export default function ThankYou() {
                   <h3 className={styles.stepTitle}>Your care plan arrives</h3>
                   <p className={styles.stepBody}>
                     We&rsquo;ll send a personalized care plan and help you navigate
-                    insurance, Medicare, and scheduling &mdash; all at your pace.
+                    coverage and scheduling &mdash; all at your pace.
                   </p>
                 </div>
               </li>
@@ -111,12 +111,12 @@ export default function ThankYou() {
           {/* Tap-to-call card */}
           <section className={styles.callCard} aria-label="Call us">
             <p className={styles.callLabel}>Need to reach us sooner?</p>
-            <a href="tel:3107740247" className={styles.callBtn}
+            <a href="tel:+13107740247" className={styles.callBtn}
               onClick={() => gtag.event('phone_click', { location: 'thankyou_cta' })}>
               <Phone size={20} aria-hidden="true" />
               Call (310) 774-0247
             </a>
-            <p className={styles.callNote}>Care coordinators available Mon&ndash;Sun</p>
+            <p className={styles.callNote}>Mon&ndash;Fri 8:00 AM&ndash;6:00 PM &middot; Sat 9:00 AM&ndash;2:00 PM</p>
           </section>
 
           {/* Trust row */}
@@ -127,15 +127,15 @@ export default function ThankYou() {
             </li>
             <li className={styles.trustItem}>
               <Award size={17} color="#E8826B" aria-hidden="true" />
-              Bonded &amp; Insured
+              CMS #753158
             </li>
             <li className={styles.trustItem}>
               <Clock size={17} color="#E8826B" aria-hidden="true" />
-              Available 24/7
+              HCAI Licensed
             </li>
             <li className={styles.trustItem}>
               <CheckCircle2 size={17} color="#E8826B" aria-hidden="true" />
-              CDPH Certified
+              Medicare Certified
             </li>
           </ul>
 
@@ -144,8 +144,21 @@ export default function ThankYou() {
 
       <footer className={styles.footer}>
         <p>
-          &copy; {new Date().getFullYear()} Carnation Home Health Care &middot;{' '}
+          <strong>Carnation Home Health Care, Inc.</strong> &middot; Medicare Certified &middot; CMS #753158 &middot; HCAI Licensed
+        </p>
+        <p>407 N Maple Dr, Suite 17, Beverly Hills, CA 90210</p>
+        <p>
+          <a href="tel:+13107740247" onClick={() => gtag.event('phone_click', { location: 'thankyou_footer' })}>(310) 774-0247</a>
+          {' '}&middot;{' '}
           <a href="mailto:info@carnationhhc.com">info@carnationhhc.com</a>
+        </p>
+        <p>Hours: Mon&ndash;Fri 8:00 AM&ndash;6:00 PM, Sat 9:00 AM&ndash;2:00 PM (after-hours care for active patients)</p>
+        <p>Serving Los Angeles, Orange, Riverside, Ventura, and San Bernardino counties</p>
+        <p>Medicare, Blue Shield, Curative, and TriWest (through Blue Shield) accepted, subject to eligibility and availability.</p>
+        <p><strong>Medical emergency? Please call 911.</strong></p>
+        <p>
+          &copy; {new Date().getFullYear()} Carnation Home Health Care, Inc. &middot;{' '}
+          <a href="https://carnationhomehealth.com/privacy">Privacy Policy</a>
         </p>
       </footer>
     </div>

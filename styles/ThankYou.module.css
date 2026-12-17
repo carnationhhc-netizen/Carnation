@@ -182,7 +182,7 @@
 .callNote {
   margin-top: 0.75rem;
   font-size: 0.8rem;
-  color: #9E8F88;
+  color: #5C504A;
 }
 
 /* ── Trust row ───────────────────────────────────── */
@@ -209,8 +209,9 @@
   text-align: center;
   padding: 1.5rem;
   font-size: 0.8rem;
-  color: #9E8F88;
+  color: #4b5563;
   border-top: 1px solid #EDE8E0;
+  line-height: 1.7;
 }
 .footer a {
   color: #E8826B;
@@ -225,3 +226,6 @@
   .trustRow { gap: 0.5rem 1rem; }
   .step { padding: 1rem 1.25rem; }
 }
+
+.footer p { margin-bottom: 0.25rem; }
+.footer strong { color: #2D2320; }

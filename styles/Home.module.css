@@ -1,8 +1,8 @@
 /* CSS Module - Uses variables from globals.css */
 
 .container {
-  min-height: 100vh;
-  background: white;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 /* Navigation */
@@ -631,5 +631,224 @@
   .ctaPhone, .ctaPrimary {
     width: 100%;
     text-align: center;
+  }
+}
+
+
+/* ── Fix Pack 2B: quiz funnel layout ─────────────── */
+.page {
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.headerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.65rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header .logo,
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: auto;
+  text-decoration: none;
+}
+
+.logoImg {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.logoText {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.logoText span {
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.headerPhone {
+  display: inline-flex;
+  align-items: center;
+  background: #1e40af;
+  color: #fff;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.headerPhone:hover {
+  background: #1e3a8a;
+}
+
+.headerPhone:focus-visible,
+.logo:focus-visible {
+  outline: 3px solid #10b981;
+  outline-offset: 2px;
+}
+
+.services .container {
+  text-align: left;
+}
+
+/* Trust bar */
+.trustBar {
+  background: #f3f6fb;
+  padding: 3rem 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.trustInner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.trustGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.trustItem {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem 1.1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.trustItem strong {
+  display: block;
+  color: #1e3a8a;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.trustItem span {
+  display: block;
+  color: #4b5563;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.trustNote {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+/* Footer (dark, high contrast) */
+.footerInner {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.footer {
+  background: #111827;
+  color: #f3f4f6;
+}
+
+.footerCol p {
+  color: #f3f4f6;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0.4rem;
+}
+
+.footerBrand {
+  display: block;
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.footer a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer a:hover {
+  color: #bfdbfe;
+}
+
+.footerEmergency {
+  font-weight: 700;
+  color: #fff !important;
+}
+
+.footerBottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #e5e7eb;
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .trustGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footerInner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .headerInner {
+    padding: 0.6rem 1rem;
+  }
+  .logoImg {
+    width: 40px;
+    height: 40px;
+  }
+  .logoText {
+    font-size: 0.98rem;
+  }
+  .logoText span {
+    display: block;
+    font-size: 0.8rem;
+  }
+  .headerPhone {
+    padding: 0.6rem 0.85rem;
+    font-size: 0.85rem;
+  }
+  .trustGrid {
+    grid-template-columns: 1fr;
   }
 }

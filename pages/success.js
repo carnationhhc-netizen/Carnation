@@ -31,6 +31,7 @@ export default function Success() {
       <Head>
         <title>Thank You - Carnation Home Health Care</title>
         <meta name="description" content="Your inquiry has been received. Our team will contact you shortly." />
+        <meta name="robots" content="noindex, nofollow" />
       </Head>
 
       <div className={styles.container}>
@@ -40,7 +41,7 @@ export default function Success() {
           <h1>Thank You!</h1>
           
           <p className={styles.message}>
-            Your inquiry has been received. Our care team will contact you within <strong>2 hours</strong>.
+            Your inquiry has been received. Our care team will follow up with you.
           </p>
 
           <div className={styles.details}>
@@ -54,7 +55,7 @@ export default function Success() {
 
           <div className={styles.contact}>
             <h2>Need Help Sooner?</h2>
-            <p>Call us anytime at:</p>
+            <p>Call us at:</p>
             <a href="tel:+13107740247" className={styles.phoneLink}>
               (310) 774-0247
             </a>

@@ -23,8 +23,9 @@ const QUIZ = [
     type: 'choice',
     options: [
       { label: 'Medicare',                        value: 'medicare' },
-      { label: 'Private insurance',               value: 'private_insurance' },
-      { label: 'Private pay (out of pocket)',     value: 'private_pay' },
+      { label: 'Blue Shield',                     value: 'blue_shield' },
+      { label: 'Curative',                        value: 'curative' },
+      { label: 'TriWest (through Blue Shield)',   value: 'triwest' },
       { label: "Not sure yet",                    value: 'not_sure' },
     ],
   },
@@ -121,6 +122,18 @@ export default function Home() {
         throw new Error(d.error || 'Something went wrong. Please call us directly.');
       }
       gtag.event('lead_form_submit', { method: 'quiz' });
+      // Google Ads conversion ("Submit lead form") — only after the backend confirms success; no PII.
+      try {
+        if (typeof window !== 'undefined') {
+          window.dataLayer = window.dataLayer || [];
+          const g = typeof window.gtag === 'function'
+            ? window.gtag
+            : function () { window.dataLayer.push(arguments); };
+          g('event', 'conversion', { send_to: 'AW-18141993256/xJK8CLiIua4dEKiy48pD' });
+        }
+      } catch (e) {
+        // Tracking must never block the thank-you redirect.
+      }
       router.push('/thank-you');
     } catch (err) {
       setError(err.message);
@@ -133,14 +146,17 @@ export default function Home() {
     <div className={styles.page}>
       <Head>
         <title>Carnation Home Health Care | Compassionate In-Home Care</title>
-        <meta name="description" content="Carnation Home Health Care provides skilled nursing, therapy, and personal care in the comfort of your home. Call 310-774-0247 for a free consultation." />
+        <meta name="description" content="Answer a few quick questions to request in-home care from Carnation Home Health Care in Southern California. Call (310) 774-0247." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <div className={styles.logo}>Carnation Home Health</div>
-          <a href="tel:3107740247" className={styles.headerPhone}
+          <a href="https://carnationhomehealth.com" className={styles.logo} aria-label="Carnation Home Health Care">
+          <img src="/carnation-logo.jpg" alt="" className={styles.logoImg} width={48} height={48} />
+          <span className={styles.logoText}>Carnation <span>Home Health Care</span></span>
+        </a>
+          <a href="tel:+13107740247" className={styles.headerPhone}
             onClick={() => gtag.event('phone_click', { location: 'header' })}>
             Call (310) 774-0247
           </a>
@@ -152,9 +168,9 @@ export default function Home() {
         <div className={q.wrap}>
 
           <div className={q.intro}>
-            <span className={q.badge}>Medicare Certified · Licensed in California</span>
+            <span className={q.badge}>Medicare Certified · HCAI Licensed</span>
             <h1>Find the right care in 60&nbsp;seconds</h1>
-            <p>A few quick questions, then a care coordinator calls you within 2&nbsp;hours — free, no&nbsp;obligation.</p>
+            <p>Answer a few quick questions and a Carnation care coordinator will follow up with you.</p>
           </div>
 
           <div className={q.card}>
@@ -283,6 +299,11 @@ export default function Home() {
                 >
                   {submitting ? 'Submitting…' : 'Schedule My Call →'}
                 </button>
+                <p className={q.consent}>
+                  By submitting, you consent to be contacted by phone, email, or text about your inquiry.
+                  {' '}We never sell your information. View our{' '}
+                  <a href="https://carnationhomehealth.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+                </p>
               </form>
             )}
 
@@ -292,7 +313,8 @@ export default function Home() {
           </div>
 
           <p className={q.privacy}>
-            🔒 Your information is private and only used to contact you about care.
+            🔒 We never sell your information.{' '}
+        <a href="https://carnationhomehealth.com/privacy" className={q.privacyLink} target="_blank" rel="noopener noreferrer">Privacy Policy</a>
           </p>
         </div>
       </section>
@@ -301,7 +323,7 @@ export default function Home() {
       <section className={styles.services}>
         <div className={styles.container}>
           <h2>Our Home Health Services</h2>
-          <div className={styles.serviceGrid}>
+          <div className={styles.servicesGrid}>
             <div className={styles.serviceCard}>
               <div className={styles.serviceIcon}>🩺</div>
               <h3>Skilled Nursing</h3>
@@ -337,47 +359,57 @@ export default function Home() {
       </section>
 
       {/* ── Trust bar ── */}
-      <section className={styles.trustBar}>
-        <div className={styles.container}>
+      <section className={styles.trustBar} aria-label="Why families choose Carnation">
+        <div className={styles.trustInner}>
           <div className={styles.trustGrid}>
             <div className={styles.trustItem}>
               <strong>Medicare Certified</strong>
-              <span>Accredited &amp; compliant</span>
+              <span>CMS #753158</span>
             </div>
             <div className={styles.trustItem}>
-              <strong>Licensed in California</strong>
-              <span>Serving Los Angeles County</span>
+              <strong>HCAI Licensed</strong>
+              <span>Licensed in California</span>
             </div>
             <div className={styles.trustItem}>
-              <strong>2-Hour Response</strong>
-              <span>Fast care coordination</span>
+              <strong>5 Southern California Counties</strong>
+              <span>Los Angeles, Orange, Riverside, Ventura &amp; San Bernardino</span>
             </div>
             <div className={styles.trustItem}>
-              <strong>7 Days a Week</strong>
-              <span>Here when you need us</span>
+              <strong>Office Hours</strong>
+              <span>Mon&ndash;Fri 8:00 AM&ndash;6:00 PM<br />Sat 9:00 AM&ndash;2:00 PM</span>
             </div>
           </div>
+          <p className={styles.trustNote}>
+            Medicare, Blue Shield, Curative, and TriWest (through Blue Shield) accepted, subject to eligibility and availability.
+          </p>
         </div>
       </section>
 
       <footer className={styles.footer}>
-        <div className={styles.container}>
-          <div className={styles.footerInner}>
-            <div>
-              <strong style={{ color: '#fff' }}>Carnation Home Health Care</strong>
-              <br />
-              Medicare Certified · Licensed in California
-              <br />
-              <a href="tel:3107740247"
+        <div className={styles.footerInner}>
+          <div className={styles.footerCol}>
+            <strong className={styles.footerBrand}>Carnation Home Health Care, Inc.</strong>
+            <p>Medicare Certified &middot; CMS #753158 &middot; HCAI Licensed</p>
+            <p>407 N Maple Dr, Suite 17, Beverly Hills, CA 90210</p>
+          </div>
+          <div className={styles.footerCol}>
+            <p>
+              <a href="tel:+13107740247"
                 onClick={() => gtag.event('phone_click', { location: 'footer' })}>
                 (310) 774-0247</a>
-              {' · '}
-              <a href="mailto:info@carnationhhc.com">info@carnationhhc.com</a>
-            </div>
+            </p>
+            <p><a href="mailto:info@carnationhhc.com">info@carnationhhc.com</a></p>
+            <p>Hours: Mon&ndash;Fri 8:00 AM&ndash;6:00 PM, Sat 9:00 AM&ndash;2:00 PM</p>
+            <p>After-hours care for active patients</p>
           </div>
-          <div className={styles.footerBottom}>
-            &copy; {new Date().getFullYear()} Carnation Home Health Care. All rights reserved.
+          <div className={styles.footerCol}>
+            <p>Serving Los Angeles, Orange, Riverside, Ventura, and San Bernardino counties</p>
+            <p className={styles.footerEmergency}>Medical emergency? Please call 911.</p>
+            <p><a href="https://carnationhomehealth.com/privacy">Privacy Policy</a></p>
           </div>
+        </div>
+        <div className={styles.footerBottom}>
+          &copy; {new Date().getFullYear()} Carnation Home Health Care, Inc. All rights reserved.
         </div>
       </footer>
     </div>
